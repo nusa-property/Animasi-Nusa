@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img">
+  <title>Router WiFi dengan sinyal</title>
+  <defs><linearGradient id="rw-badan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E84CF"/><stop offset="1" stop-color="#1B4092"/></linearGradient></defs>
+  <g id="sinyal" fill="none" stroke="#4F7CD0" stroke-width="10" stroke-linecap="round"><path id="sinyal-3" d="M48 46Q100 4 152 46"/><path id="sinyal-2" d="M66 66Q100 38 134 66"/><path id="sinyal-1" d="M83 86Q100 72 117 86"/></g>
+  <path d="M42 132V92M158 132V92" stroke="#1B4092" stroke-width="10" stroke-linecap="round"/>
+  <rect x="18" y="126" width="164" height="52" rx="18" fill="url(#rw-badan)"/>
+  <circle cx="48" cy="152" r="7" fill="#FFFFFF"/><circle cx="74" cy="152" r="7" fill="#9DC3F5"/><circle cx="100" cy="152" r="7" fill="#9DC3F5"/>
+  <path d="M40 182H60M140 182H160" stroke="#1B4092" stroke-width="10" stroke-linecap="round"/>
+</svg>

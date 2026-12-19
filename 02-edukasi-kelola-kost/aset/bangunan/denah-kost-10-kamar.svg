@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 836 636" role="img">
+  <title>Denah kost 10 kamar tampak atas, tanpa teks</title>
+  <defs>
+    <linearGradient id="dk-lantai" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E9F0FB"/></linearGradient>
+    <linearGradient id="dk-selimut" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7BA0E6"/><stop offset="1" stop-color="#4470C2"/></linearGradient>
+  </defs>
+  <rect id="dinding" width="836" height="636" rx="34" fill="#00184F"/>
+  <rect id="lantai" x="10" y="10" width="816" height="616" rx="26" fill="#C3D2EE"/>
+  <rect id="karpet-lorong" x="394" y="44" width="48" height="548" rx="24" fill="#AFC3E8"/>
+  <rect id="pintu-masuk" x="374" y="622" width="88" height="14" fill="#AFC3E8"/>
+  <g id="kamar-1" transform="translate(18 18)">
+    <rect width="350" height="112" rx="14" fill="url(#dk-lantai)"/>
+    <rect x="16" y="18" width="130" height="76" rx="14" fill="#CBD9F3"/><rect x="24" y="30" width="30" height="52" rx="9" fill="#FFFFFF"/><rect x="66" y="18" width="80" height="76" rx="14" fill="url(#dk-selimut)"/>
+    <rect x="170" y="14" width="78" height="30" rx="7" fill="#DDB994"/><circle cx="209" cy="66" r="14" fill="#9DB5E2"/>
+    <rect x="342" y="34" width="8" height="44" rx="3" fill="#7F9DD6"/>
+  </g>
+  <g id="kamar-2" transform="translate(818 18) scale(-1 1)">
+    <rect width="350" height="112" rx="14" fill="url(#dk-lantai)"/>
+    <rect x="16" y="18" width="130" height="76" rx="14" fill="#CBD9F3"/><rect x="24" y="30" width="30" height="52" rx="9" fill="#FFFFFF"/><rect x="66" y="18" width="80" height="76" rx="14" fill="url(#dk-selimut)"/>
+    <rect x="170" y="14" width="78" height="30" rx="7" fill="#DDB994"/><circle cx="209" cy="66" r="14" fill="#9DB5E2"/>
+    <rect x="342" y="34" width="8" height="44" rx="3" fill="#7F9DD6"/>
+  </g>
+  <g id="kamar-3" transform="translate(18 140)">
+    <rect width="350" height="112" rx="14" fill="url(#dk-lantai)"/>
+    <rect x="16" y="18" width="130" height="76" rx="14" fill="#CBD9F3"/><rect x="24" y="30" width="30" height="52" rx="9" fill="#FFFFFF"/><rect x="66" y="18" width="80" height="76" rx="14" fill="url(#dk-selimut)"/>
+    <rect x="170" y="14" width="78" height="30" rx="7" fill="#DDB994"/><circle cx="209" cy="66" r="14" fill="#9DB5E2"/>
+    <rect x="342" y="34" width="8" height="44" rx="3" fill="#7F9DD6"/>
+  </g>
+  <g id="kamar-4" transform="translate(818 140) scale(-1 1)">
+    <rect width="350" height="112" rx="14" fill="url(#dk-lantai)"/>
+    <rect x="16" y="18" width="130" height="76" rx="14" fill="#CBD9F3"/><rect x="24" y="30" width="30" height="52" rx="9" fill="#FFFFFF"/><rect x="66" y="18" width="80" height="76" rx="14" fill="url(#dk-selimut)"/>
+    <rect x="170" y="14" width="78" height="30" rx="7" fill="#DDB994"/><circle cx="209" cy="66" r="14" fill="#9DB5E2"/>
+    <rect x="342" y="34" width="8" height="44" rx="3" fill="#7F9DD6"/>
+  </g>
+  <g id="kamar-5" transform="translate(18 262)">
+    <rect width="350" height="112" rx="14" fill="url(#dk-lantai)"/>
+    <rect x="16" y="18" width="130" height="76" rx="14" fill="#CBD9F3"/><rect x="24" y="30" width="30" height="52" rx="9" fill="#FFFFFF"/><rect x="66" y="18" width="80" height="76" rx="14" fill="url(#dk-selimut)"/>
+    <rect x="170" y="14" width="78" height="30" rx="7" fill="#DDB994"/><circle cx="209" cy="66" r="14" fill="#9DB5E2"/>
+    <rect x="342" y="34" width="8" height="44" rx="3" fill="#7F9DD6"/>
+  </g>
+  <g id="kamar-6" transform="translate(818 262) scale(-1 1)">
+    <rect width="350" height="112" rx="14" fill="url(#dk-lantai)"/>
+    <rect x="16" y="18" width="130" height="76" rx="14" fill="#CBD9F3"/><rect x="24" y="30" width="30" height="52" rx="9" fill="#FFFFFF"/><rect x="66" y="18" width="80" height="76" rx="14" fill="url(#dk-selimut)"/>
+    <rect x="170" y="14" width="78" height="30" rx="7" fill="#DDB994"/><circle cx="209" cy="66" r="14" fill="#9DB5E2"/>
+    <rect x="342" y="34" width="8" height="44" rx="3" fill="#7F9DD6"/>
+  </g>
+  <g id="kamar-7" transform="translate(18 384)">
+    <rect width="350" height="112" rx="14" fill="url(#dk-lantai)"/>
+    <rect x="16" y="18" width="130" height="76" rx="14" fill="#CBD9F3"/><rect x="24" y="30" width="30" height="52" rx="9" fill="#FFFFFF"/><rect x="66" y="18" width="80" height="76" rx="14" fill="url(#dk-selimut)"/>
+    <rect x="170" y="14" width="78" height="30" rx="7" fill="#DDB994"/><circle cx="209" cy="66" r="14" fill="#9DB5E2"/>
+    <rect x="342" y="34" width="8" height="44" rx="3" fill="#7F9DD6"/>
+  </g>
+  <g id="kamar-8" transform="translate(818 384) scale(-1 1)">
+    <rect width="350" height="112" rx="14" fill="url(#dk-lantai)"/>
+    <rect x="16" y="18" width="130" height="76" rx="14" fill="#CBD9F3"/><rect x="24" y="30" width="30" height="52" rx="9" fill="#FFFFFF"/><rect x="66" y="18" width="80" height="76" rx="14" fill="url(#dk-selimut)"/>
+    <rect x="170" y="14" width="78" height="30" rx="7" fill="#DDB994"/><circle cx="209" cy="66" r="14" fill="#9DB5E2"/>
+    <rect x="342" y="34" width="8" height="44" rx="3" fill="#7F9DD6"/>
+  </g>
+  <g id="kamar-9" transform="translate(18 506)">
+    <rect width="350" height="112" rx="14" fill="url(#dk-lantai)"/>
+    <rect x="16" y="18" width="130" height="76" rx="14" fill="#CBD9F3"/><rect x="24" y="30" width="30" height="52" rx="9" fill="#FFFFFF"/><rect x="66" y="18" width="80" height="76" rx="14" fill="url(#dk-selimut)"/>
+    <rect x="170" y="14" width="78" height="30" rx="7" fill="#DDB994"/><circle cx="209" cy="66" r="14" fill="#9DB5E2"/>
+    <rect x="342" y="34" width="8" height="44" rx="3" fill="#7F9DD6"/>
+  </g>
+  <g id="kamar-10" transform="translate(818 506) scale(-1 1)">
+    <rect width="350" height="112" rx="14" fill="url(#dk-lantai)"/>
+    <rect x="16" y="18" width="130" height="76" rx="14" fill="#CBD9F3"/><rect x="24" y="30" width="30" height="52" rx="9" fill="#FFFFFF"/><rect x="66" y="18" width="80" height="76" rx="14" fill="url(#dk-selimut)"/>
+    <rect x="170" y="14" width="78" height="30" rx="7" fill="#DDB994"/><circle cx="209" cy="66" r="14" fill="#9DB5E2"/>
+    <rect x="342" y="34" width="8" height="44" rx="3" fill="#7F9DD6"/>
+  </g>
+</svg>

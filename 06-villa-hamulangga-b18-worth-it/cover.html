@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Cover: Villa Hamulangga B18</title>
+<style>
+@font-face { font-family: Montserrat; src: url("aset/font/Montserrat-VariableFont_wght.ttf"); font-weight: 100 900; }
+@font-face { font-family: Belleza; src: url("aset/font/Belleza-Regular.ttf"); }
+@font-face { font-family: Jakarta; src: url("aset/font/PlusJakartaSans-VariableFont_wght.ttf"); font-weight: 200 800; }
+* { box-sizing: border-box; margin: 0; }
+/* Cover berwarna utama biru Nusa (#00184F), teks putih, kuning sebagai aksen. */
+body { width: 1080px; height: 1920px; position: relative; overflow: hidden; background: radial-gradient(ellipse 90% 60% at 50% 38%, #0A2C78 0%, #00184F 70%); color: #fff; font-family: Montserrat, sans-serif; }
+.atas { position: absolute; left: 0; right: 0; top: 170px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.label { display: inline-block; padding: 12px 30px; border-radius: 40px; background: #fff; color: #00184F; font: 800 30px Montserrat, sans-serif; letter-spacing: 4px; }
+#hook { margin-top: 26px; padding: 0 70px; font: 800 82px/1.14 Montserrat, sans-serif; letter-spacing: -1.5px; }
+#hook mark { color: #FFD43B; background: none; padding: 0; white-space: nowrap; }
+.foto { position: absolute; left: 70px; right: 70px; top: 600px; height: 500px; border-radius: 44px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, .35); border: 6px solid rgba(255, 255, 255, .9); }
+.foto img, .ubin img { width: 100%; height: 100%; object-fit: cover; display: block; filter: contrast(1.05) saturate(1.12); }
+.foto img { object-position: 50% 8%; }
+.stiker { position: absolute; right: 40px; top: 535px; width: 230px; height: 230px; border-radius: 50%; background: #FFD43B; color: #00184F; display: grid; place-items: center; text-align: center; font: 800 44px/1.05 Montserrat, sans-serif; letter-spacing: -.5px; transform: rotate(-10deg); box-shadow: 0 14px 34px rgba(0, 0, 0, .35); }
+.ubin-baris { position: absolute; left: 70px; right: 70px; top: 1135px; display: flex; gap: 26px; }
+.ubin { flex: 1; }
+.ubin .gambar { height: 230px; border-radius: 30px; overflow: hidden; box-shadow: 0 12px 30px rgba(0, 0, 0, .3); border: 4px solid rgba(255, 255, 255, .9); }
+.ubin .teks { margin-top: 16px; text-align: center; font: 800 34px/1.15 Montserrat, sans-serif; letter-spacing: -.3px; }
+.nama { position: absolute; left: 0; right: 0; top: 1500px; text-align: center; }
+.nama .judul { font: 800 84px/1 Montserrat, sans-serif; letter-spacing: -1.5px; }
+.nama .lokasi { margin-top: 16px; display: flex; justify-content: center; align-items: center; gap: 12px; font: 600 40px Montserrat, sans-serif; color: #C9D6F2; }
+.nama .lokasi svg { width: 40px; height: 40px; color: #FFD43B; }
+</style>
+</head>
+<body>
+<script>
+const PIN = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5C8.1 2.5 5 5.6 5 9.5C5 14.6 12 21.5 12 21.5S19 14.6 19 9.5C19 5.6 15.9 2.5 12 2.5ZM12 12.2A2.7 2.7 0 1 1 12 6.8A2.7 2.7 0 0 1 12 12.2Z"/></svg>';
+const UBIN = [
+  ['20261212_130522', '3 Bedrooms', '50% 55%'],
+  ['20261212_130749', '2 Bathrooms', '50% 30%'],
+  ['20261212_124822', 'Living Room<br>&amp; Kitchen', '60% 60%'],
+];
+document.body.innerHTML = `<div class="atas"><div class="label">VILLA CHECK</div>
+    <div id="hook">Villa <mark>Rp600 Ribuan</mark>, Dapat Fasilitas Apa Aja Sih?</div></div>
+  <div class="foto"><img src="aset/foto/20261212_131635.jpg" alt=""></div>
+  <div class="stiker">Worth it<br>or not?</div>
+  <div class="ubin-baris">${UBIN.map(([f, t, pos]) => `<div class="ubin"><div class="gambar"><img src="aset/foto/${f}.jpg" style="object-position:${pos}" alt=""></div><div class="teks">${t}</div></div>`).join('')}</div>
+  <div class="nama"><div class="judul">Villa Hamulangga B18</div><div class="lokasi">${PIN}Batu, Malang</div></div>`;
+globalThis.ANIMASI = { keDetik() {} };
+</script>
+</body>
+</html>

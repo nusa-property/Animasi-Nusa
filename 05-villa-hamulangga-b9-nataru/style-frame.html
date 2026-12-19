@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Style frame footage</title>
+<link rel="stylesheet" href="src/overlay.css">
+<style>
+@font-face { font-family: Montserrat; src: url("aset/font/Montserrat-VariableFont_wght.ttf"); font-weight: 100 900; }
+@font-face { font-family: Belleza; src: url("aset/font/Belleza-Regular.ttf"); }
+@font-face { font-family: Jakarta; src: url("aset/font/PlusJakartaSans-VariableFont_wght.ttf"); font-weight: 200 800; }
+* { box-sizing: border-box; margin: 0; }
+body { width: 1080px; height: 1920px; position: relative; overflow: hidden; background: #000; }
+.ov .latar { filter: contrast(1.06) saturate(1.15) sepia(.06); }
+</style>
+</head>
+<body>
+<script>
+const PIN = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5C8.1 2.5 5 5.6 5 9.5C5 14.6 12 21.5 12 21.5S19 14.6 19 9.5C19 5.6 15.9 2.5 12 2.5ZM12 12.2A2.7 2.7 0 1 1 12 6.8A2.7 2.7 0 0 1 12 12.2Z"/></svg>';
+const AIR = '<svg viewBox="0 0 24 24"><path d="M12 3C12 3 5.5 10.5 5.5 14.5A6.5 6.5 0 0 0 18.5 14.5C18.5 10.5 12 3 12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const PESAN = '<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3.5C7 3.5 3 7 3 11.3C3 13.6 4.1 15.6 5.9 17L5.2 20.5L9.1 18.6C10 18.9 11 19 12 19C17 19 21 15.6 21 11.3S17 3.5 12 3.5Z"/></svg>';
+const FRAME = {
+  nama: `<div class="ov"><img class="latar" src="preview/sumber/112759.jpg"><div class="gradasi-bawah"></div>
+    <div class="nama-villa"><div class="label">VILLA</div><div class="judul">Hamulangga B9</div><div class="lokasi">${PIN}Batu, Jawa Timur</div></div></div>`,
+  fasilitas: `<div class="ov"><img class="latar" src="preview/sumber/120425.jpg">
+    <div class="fasilitas"><span class="bulat">${AIR}</span>Air panas</div>
+    <div class="subtitle">Bisa <span class="sorot">quality time</span>, ngobrol, dan menikmati liburan tanpa terburu-buru.</div></div>`,
+  cta: `<div class="ov"><img class="latar" src="preview/sumber/112307.jpg"><div class="gelap"></div>
+    <div class="cta"><div class="ajakan">Cek ketersediaan<br>&amp; booking sekarang!</div>
+      <div class="wa"><span class="bulat">${PESAN}</span><div><div class="kecil">WhatsApp</div><div class="nomor">0887-9986-666</div></div></div>
+      <div class="merek"><img src="aset/logo/logo-nusa-lambang-putih.svg" alt=""><span>NUSA PROPERTY</span></div></div></div>`,
+};
+document.body.innerHTML = FRAME[new URLSearchParams(location.search).get('f') || 'nama'];
+globalThis.ANIMASI = { keDetik() {} };
+</script>
+</body>
+</html>

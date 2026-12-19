@@ -1,0 +1,8 @@
+{
+  "name": "edukasi-kelola-kost-16x9",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "gsap": "3.15.1"
+  }
+}

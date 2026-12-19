@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview: Villa Hamulangga B9</title>
+<link rel="stylesheet" href="src/overlay.css">
+<style>
+@font-face { font-family: Jakarta; src: url("aset/font/PlusJakartaSans-VariableFont_wght.ttf"); font-weight: 200 800; }
+@font-face { font-family: Montserrat; src: url("aset/font/Montserrat-VariableFont_wght.ttf"); font-weight: 100 900; }
+@font-face { font-family: Belleza; src: url("aset/font/Belleza-Regular.ttf"); }
+* { box-sizing: border-box; margin: 0; }
+html, body { background: #1B2233; }
+#latarVideo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; }
+body { min-height: 100vh; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 12px; color: #fff; font: 500 14px Jakarta, sans-serif; }
+#bingkai { position: relative; overflow: hidden; }
+#panggung { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; transform-origin: 0 0; font-family: Jakarta, sans-serif; background: #000; }
+#kontrol { display: flex; align-items: center; gap: 12px; width: min(520px, 100%); }
+#geser { flex: 1; min-width: 0; }
+#waktu { font-variant-numeric: tabular-nums; }
+button { font: inherit; padding: 8px 14px; border: 0; border-radius: 8px; background: #fff; color: #00184F; cursor: pointer; }
+html.render, body.render { background: none; }
+body.render { display: block; padding: 0; min-height: 0; }
+body.render #bingkai { width: 1080px; height: 1920px; }
+body.render #kontrol { display: none; }
+
+/* Layar kunci */
+.lapis { position: absolute; inset: 0; }
+#kunci { background: linear-gradient(180deg, #0A1A40 0%, #12306A 42%, #1B3F7C 68%, #0A1736 100%); color: #fff; }
+.bokeh { position: absolute; border-radius: 50%; filter: blur(6px); mix-blend-mode: screen; }
+.tombol-kunci { position: absolute; bottom: 120px; width: 112px; height: 112px; padding: 28px; border-radius: 50%; background: rgba(255, 255, 255, .16); backdrop-filter: blur(20px); color: #fff; }
+.tombol-kunci svg { width: 100%; height: 100%; display: block; }
+#tanggal { position: absolute; top: 150px; width: 100%; text-align: center; font-size: 42px; font-weight: 600; opacity: .9; }
+#jam { position: absolute; top: 188px; width: 100%; text-align: center; font-size: 220px; font-weight: 700; letter-spacing: -6px; line-height: 1; }
+.notif { position: absolute; left: 36px; width: 1008px; padding: 30px 34px; border-radius: 46px; background: rgba(244, 247, 253, .86); backdrop-filter: blur(24px); color: #14171F; display: flex; gap: 26px; box-shadow: 0 10px 40px rgba(0, 0, 0, .18); transform-origin: 50% 0; }
+.notif .ikon-app { flex: none; width: 84px; height: 84px; border-radius: 22px; background: #00184F; display: grid; place-items: center; }
+.notif .ikon-app svg { width: 52px; height: 52px; }
+.notif .isi { flex: 1; min-width: 0; }
+.notif .atas { display: flex; align-items: center; gap: 10px; font-size: 36px; font-weight: 700; }
+.notif .atas .kapan { margin-left: auto; font-size: 30px; font-weight: 500; color: #6B7280; }
+.notif .badan { margin-top: 6px; font-size: 36px; line-height: 1.3; color: #22262F; }
+.indikator { position: absolute; bottom: 22px; left: 50%; width: 300px; height: 10px; margin-left: -150px; border-radius: 5px; background: rgba(255, 255, 255, .85); }
+.indikator.gelap { background: #15181F; }
+.emo { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: -0.2em; }
+.emo svg { width: 100%; height: 100%; display: block; }
+
+/* Ruang chat */
+#chat { background-color: #E7ECF3; background-image: radial-gradient(rgba(0, 24, 79, .05) 2.5px, transparent 3px); background-size: 46px 46px; }
+#status { position: absolute; top: 0; left: 0; right: 0; height: 92px; padding: 0 56px; display: flex; align-items: center; justify-content: space-between; font-size: 38px; font-weight: 700; color: #111; background: #fff; }
+#status .kanan { display: flex; gap: 14px; align-items: center; }
+#status .kanan span { display: block; fill: #111; color: #111; }
+#kepala { position: absolute; top: 92px; left: 0; right: 0; height: 168px; background: #fff; display: flex; align-items: center; padding: 0 30px 0 18px; gap: 18px; box-shadow: 0 2px 0 rgba(0, 0, 0, .06); color: #111; }
+#kepala .kembali { width: 58px; height: 58px; color: #00184F; }
+#kepala .avatar-grup { width: 110px; height: 110px; border-radius: 50%; background: #DDF5E3; display: grid; place-items: center; flex: none; }
+#kepala .avatar-grup span { width: 68px; height: 68px; }
+#kepala .judul { flex: 1; min-width: 0; }
+#kepala .nama { font-size: 46px; font-weight: 800; letter-spacing: -.5px; }
+#kepala .sub { margin-top: 4px; font-size: 31px; color: #6B7280; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#kepala .sub.ketik { color: #0B7A6F; font-weight: 600; }
+#kepala .aksi { display: flex; gap: 34px; color: #00184F; }
+#kepala .aksi span { width: 54px; height: 54px; display: block; }
+.item { position: absolute; left: 0; right: 0; }
+.chip { margin: 0 auto; width: max-content; padding: 10px 28px; border-radius: 22px; background: rgba(255, 255, 255, .85); font-size: 28px; font-weight: 600; color: #5B6473; }
+.baris { display: flex; align-items: flex-end; gap: 16px; padding: 0 36px 0 24px; }
+.baris.kamu { justify-content: flex-end; }
+.avatar { flex: none; width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 34px; font-weight: 700; }
+.gelembung { max-width: 790px; padding: 20px 30px 16px; border-radius: 36px; background: #fff; color: #191C23; box-shadow: 0 2px 3px rgba(0, 0, 0, .06); transform-origin: 0 100%; }
+.kamu .gelembung { background: #00184F; color: #fff; transform-origin: 100% 100%; }
+.gelembung .pengirim { font-size: 33px; font-weight: 700; margin-bottom: 4px; }
+.gelembung .teks { font-size: 43px; line-height: 1.3; }
+.gelembung .kaki { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-top: 4px; font-size: 26px; color: #8A93A3; }
+.kamu .gelembung .kaki { color: rgba(255, 255, 255, .7); }
+.kaki .centang { width: 30px; height: 20px; color: #8FB4FF; }
+.gelembung .foto { position: relative; width: 700px; height: 525px; margin: 6px -16px 14px; border-radius: 26px; overflow: hidden; background: #ccc; }
+.gelembung .foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.riak { position: absolute; width: 160px; height: 160px; margin: -80px 0 0 -80px; border-radius: 50%; background: rgba(255, 255, 255, .6); }
+.titik-ketik { display: flex; gap: 12px; padding: 14px 6px 8px; }
+.titik-ketik i { width: 18px; height: 18px; border-radius: 50%; background: #9AA3B2; }
+#bawah { position: absolute; left: 0; right: 0; bottom: 0; height: 196px; padding: 22px 24px 70px; background: #F5F7FA; display: flex; align-items: center; gap: 16px; }
+#bawah .tambah { width: 62px; height: 62px; color: #00184F; flex: none; }
+#kolom { flex: 1; height: 104px; border-radius: 52px; background: #fff; border: 2px solid #E1E6EE; display: flex; align-items: center; padding: 0 30px 0 36px; font-size: 42px; color: #191C23; }
+#kolom .isian { flex: 1; white-space: nowrap; overflow: hidden; }
+#kolom .isian.kosong { color: #9AA3B2; }
+#kolom .kursor { display: inline-block; width: 4px; height: 50px; margin-left: 3px; vertical-align: -8px; background: #00184F; }
+#kolom .kamera { width: 54px; height: 54px; color: #6B7280; }
+#tombol { flex: none; width: 104px; height: 104px; border-radius: 50%; background: #00184F; color: #fff; display: grid; place-items: center; }
+#tombol span { width: 52px; height: 52px; display: block; }
+
+/* Teks hook */
+#hook { position: absolute; left: 50%; width: 900px; margin-left: -450px; padding: 28px 40px 32px; border-radius: 30px; background: #fff; color: #0E1420; text-align: center; font: 800 58px/1.2 Montserrat, sans-serif; letter-spacing: -.5px; box-shadow: 0 14px 40px rgba(0, 0, 0, .22); transform-origin: 50% 50%; }
+#hook mark { color: inherit; background: linear-gradient(180deg, transparent 52%, #FFD43B 52%, #FFD43B 92%, transparent 92%); padding: 0 6px; }
+
+#fotoPenuh { position: absolute; overflow: hidden; }
+#fotoPenuh img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+</style>
+</head>
+<body>
+<div id="bingkai"><div id="panggung"></div></div>
+<div id="kontrol">
+  <button id="putar" type="button">Putar</button>
+  <input id="geser" type="range" min="0" step="0.01" value="0" aria-label="Posisi waktu">
+  <span id="waktu">0,00 dtk</span>
+</div>
+<script src="konten.js"></script>
+<script src="src/emoji.js"></script>
+<script src="src/chat.js"></script>
+<script src="src/overlay.js"></script>
+<script src="src/pratinjau.js"></script>
+</body>
+</html>

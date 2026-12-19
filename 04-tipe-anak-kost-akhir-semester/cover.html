@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Cover: Tipe Anak Kost</title>
+<style>
+@font-face { font-family: Montserrat; src: url("aset/font/Montserrat-VariableFont_wght.ttf"); font-weight: 100 900; }
+html, body { margin: 0; background: #1B2233; }
+svg { display: block; width: 1080px; height: 1920px; font-family: Montserrat, sans-serif; }
+</style>
+</head>
+<body>
+<!-- Cover 9:16 untuk Instagram, TikTok, dan YouTube Shorts.
+     Isi penting berada di tengah (y 300 sampai 1620) supaya tetap utuh saat dipotong 3:4 atau 4:5 di grid profil.
+     Teks cover ada di COVER di bawah. Gambar dibuat dengan: node src/cover.mjs -->
+<svg id="cover" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="konten.js"></script>
+<script src="src/karakter.js"></script>
+<script>
+const COVER = {
+  label: 'AKHIR SEMESTER',
+  judul: ['6 Tipe', 'Anak Kost'],
+  tanya: 'Kamu nomor berapa?',
+};
+const K = KONTEN;
+const aman = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const EKSPRESI = [
+  { mulut: 'datar', alis: 'sedih' }, { mulut: 'senyum' }, { mulut: 'miring', alis: 'datar' },
+  { mata: 'senang', mulut: 'lebar' }, { mulut: 'sedih', alis: 'sedih' }, { mata: 'senang', mulut: 'senyum' },
+];
+// Satu ubin: lubang pintu bercahaya, daun pintu terbuka, penghuni melongok, nomor kamar.
+function ubin(i, x, y) {
+  const k = K.kamar[i];
+  const w = 290; const h = 400;
+  let orang = KARAKTER.melongok(`k${i + 1}`, EKSPRESI[i]);
+  if (i === 0) orang = orang.replace('class="kantung" opacity="0"', 'class="kantung" opacity="0.8"');
+  const kiri = i % 2 === 0;
+  return `<g transform="translate(${x} ${y})">
+    <clipPath id="c-ubin-${i}"><rect x="24" y="24" width="${w - 48}" height="${h - 24}" rx="6"/></clipPath>
+    <rect width="${w}" height="${h}" rx="18" fill="#EEF1F6"/>
+    <g clip-path="url(#c-ubin-${i})">
+      <rect x="24" y="24" width="${w - 48}" height="${h - 24}" fill="${k.aksen}"/>
+      <rect x="24" y="24" width="${w - 48}" height="${h - 24}" fill="#FFFFFF" opacity="0.22"/>
+      <g transform="translate(${w / 2 + (kiri ? -16 : 16)} ${h - 120}) scale(0.62) rotate(${kiri ? 6 : -6})">${orang}</g>
+    </g>
+    <path d="${kiri ? `M${w - 24} 24L${w - 70} 52V${h - 6}L${w - 24} ${h}Z` : `M24 24L70 52V${h - 6}L24 ${h}Z`}" fill="#00184F"/>
+    <rect x="${kiri ? 18 : w - 104}" y="-26" width="86" height="56" rx="28" fill="${k.aksen}"/>
+    <text x="${kiri ? 61 : w - 61}" y="12" text-anchor="middle" font-size="32" font-weight="800" fill="#00184F">${aman(k.nomor)}</text>
+  </g>`;
+}
+const posisi = [[80, 640], [395, 640], [710, 640], [80, 1110], [395, 1110], [710, 1110]];
+document.getElementById('cover').innerHTML = `
+  <defs>
+    <radialGradient id="c-latar" cx="50%" cy="48%" r="70%">
+      <stop offset="0" stop-color="#1D3A7A"/><stop offset="1" stop-color="#00184F"/>
+    </radialGradient>
+  </defs>
+  <rect width="1080" height="1920" fill="url(#c-latar)"/>
+  <rect x="${540 - 190}" y="296" width="380" height="62" rx="31" fill="#FFC94A"/>
+  <text x="540" y="339" text-anchor="middle" font-size="30" font-weight="800" letter-spacing="4" fill="#00184F">${aman(COVER.label)}</text>
+  ${COVER.judul.map((b, j) => `<text x="540" y="${468 + j * 104}" text-anchor="middle" font-size="112" font-weight="800" letter-spacing="-3" fill="#FFFFFF">${aman(b)}</text>`).join('')}
+  ${posisi.map(([x, y], i) => ubin(i, x, y)).join('')}
+  <rect x="${540 - 330}" y="1536" width="660" height="88" rx="44" fill="#FFFFFF"/>
+  <text x="540" y="1593" text-anchor="middle" font-size="44" font-weight="800" letter-spacing="-1" fill="#00184F">${aman(COVER.tanya)}</text>`;
+</script>
+</body>
+</html>

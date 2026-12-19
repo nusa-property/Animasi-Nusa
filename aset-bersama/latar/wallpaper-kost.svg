@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 980" role="img">
+  <title>Wallpaper HP bergambar kost dan villa, pas untuk hp-depan.svg</title>
+  <defs><clipPath id="wk-layar"><rect x="16" y="16" width="444" height="948" rx="52"/></clipPath></defs>
+  <g id="wallpaper-kost" clip-path="url(#wk-layar)">
+    <circle id="wk-matahari" cx="366" cy="560" r="46" fill="#FFFFFF" opacity=".75"/>
+    <path id="wk-bukit-belakang" d="M0 760Q110 660 240 720T480 690V980H0Z" fill="#BCCDED"/>
+    <g id="wk-kost">
+      <rect x="62" y="676" width="170" height="304" fill="#E9F0FB"/>
+      <path d="M44 682L147 612L250 682Z" fill="#7F9DD6"/>
+      <g fill="#9DB5E2">
+        <rect x="84" y="708" width="34" height="44" rx="4"/><rect x="130" y="708" width="34" height="44" rx="4"/><rect x="176" y="708" width="34" height="44" rx="4"/>
+        <rect x="84" y="778" width="34" height="44" rx="4"/><rect x="130" y="778" width="34" height="44" rx="4"/><rect x="176" y="778" width="34" height="44" rx="4"/>
+      </g>
+    </g>
+    <g id="wk-villa">
+      <rect x="282" y="756" width="148" height="224" fill="#F3F7FD"/>
+      <path d="M262 762L356 694L450 762Z" fill="#6C8DCC"/>
+      <g fill="#9DB5E2"><rect x="304" y="786" width="38" height="40" rx="4"/><rect x="370" y="786" width="38" height="40" rx="4"/></g>
+    </g>
+    <path id="wk-bukit-depan" d="M0 872Q130 826 260 862T480 844V980H0Z" fill="#8FAADD"/>
+  </g>
+</svg>

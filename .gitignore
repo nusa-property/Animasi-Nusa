@@ -1,0 +1,11 @@
+# File sistem dan dependensi (pasang lagi dengan `npm install`)
+.DS_Store
+node_modules/
+
+# Footage mentah villa: master ada di Google Drive, lihat aset-bersama/README.md
+aset-bersama/footage-villa/
+
+# File di atas 100 MB, ditolak GitHub
+04-tipe-anak-kost-akhir-semester/hasil/nusa-tipe-anak-kost-akhir-semester.mp4
+04-tipe-anak-kost-akhir-semester/hasil/gambar/nusa-tipe-anak-kost-akhir-semester-tanpa-suara.mp4
+05-villa-hamulangga-b9-nataru/aset/footage/jalur-footage.mp4

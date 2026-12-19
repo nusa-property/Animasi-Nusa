@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Cover: Villa Hamulangga B9</title>
+<style>
+@font-face { font-family: Montserrat; src: url("aset/font/Montserrat-VariableFont_wght.ttf"); font-weight: 100 900; }
+@font-face { font-family: Belleza; src: url("aset/font/Belleza-Regular.ttf"); }
+@font-face { font-family: Jakarta; src: url("aset/font/PlusJakartaSans-VariableFont_wght.ttf"); font-weight: 200 800; }
+* { box-sizing: border-box; margin: 0; }
+/* Cover berlatar putih. Biru Nusa (#00184F) dan kuning hanya sebagai aksen. */
+body { width: 1080px; height: 1920px; position: relative; overflow: hidden; background: #fff; color: #00184F; font-family: Montserrat, sans-serif; }
+#hook { position: absolute; left: 80px; right: 80px; top: 250px; text-align: center; font: 800 84px/1.16 Montserrat, sans-serif; letter-spacing: -1.5px; }
+#hook mark { color: inherit; background: linear-gradient(180deg, transparent 54%, #FFD43B 54%, #FFD43B 92%, transparent 92%); padding: 0 8px; }
+.foto { position: absolute; left: 70px; right: 70px; top: 640px; height: 700px; border-radius: 44px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 24, 79, .18); }
+.foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; display: block; filter: contrast(1.06) saturate(1.15) sepia(.06); }
+.chat { position: absolute; left: 40px; top: 1250px; padding: 22px 32px 20px; border-radius: 36px 36px 36px 10px; background: #fff; color: #191C23; font: 500 46px/1.3 Jakarta, sans-serif; box-shadow: 0 14px 40px rgba(0, 24, 79, .2); }
+.chat b { display: block; font: 700 32px Jakarta, sans-serif; color: #6D3FD6; margin-bottom: 4px; }
+.emo { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: -0.2em; }
+.emo svg { width: 100%; height: 100%; display: block; }
+.nama { position: absolute; left: 0; right: 0; top: 1450px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.nama .label { display: inline-block; padding: 12px 28px; border-radius: 40px; background: #FFD43B; color: #0E1420; font: 800 30px Montserrat, sans-serif; letter-spacing: 4px; }
+.nama .judul { margin-top: 20px; font: 800 104px/1 Montserrat, sans-serif; letter-spacing: -2px; }
+.nama .lokasi { margin-top: 20px; display: flex; align-items: center; gap: 12px; font: 600 42px Montserrat, sans-serif; color: #4A5872; }
+.nama .lokasi svg { width: 42px; height: 42px; color: #00184F; }
+</style>
+</head>
+<body>
+<script src="src/emoji.js"></script>
+<script>
+const PIN = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5C8.1 2.5 5 5.6 5 9.5C5 14.6 12 21.5 12 21.5S19 14.6 19 9.5C19 5.6 15.9 2.5 12 2.5ZM12 12.2A2.7 2.7 0 1 1 12 6.8A2.7 2.7 0 0 1 12 12.2Z"/></svg>';
+document.body.innerHTML = `<div id="hook">POV: teman kamu akhirnya <mark>serius</mark> mengajak liburan!</div>
+  <div class="foto"><img src="aset/foto/20261212_112247.jpg" alt=""></div>
+  <div class="chat"><b>Fajar</b>udah aku booking villanya <span class="emo">${EMOJI.rumah}</span></div>
+  <div class="nama"><div class="label">VILLA</div><div class="judul">Hamulangga B9</div><div class="lokasi">${PIN}Batu, Jawa Timur</div></div>`;
+globalThis.ANIMASI = { keDetik() {} };
+</script>
+</body>
+</html>

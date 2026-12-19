@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img">
+  <title>Keran air dengan tetesan</title>
+  <defs><linearGradient id="kr-logam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6D5F0"/><stop offset="1" stop-color="#8DA6D6"/></linearGradient></defs>
+  <rect x="14" y="52" width="20" height="76" rx="8" fill="#5E84CF"/>
+  <path d="M30 90H112Q142 90 142 120V134" fill="none" stroke="url(#kr-logam)" stroke-width="34"/>
+  <path d="M34 80H108" stroke="#E6EEFB" stroke-width="7" stroke-linecap="round"/>
+  <rect x="121" y="126" width="42" height="16" rx="6" fill="#5E84CF"/>
+  <rect x="75" y="46" width="14" height="32" fill="#8DA6D6"/><rect x="50" y="30" width="64" height="22" rx="11" fill="#1B4092"/>
+  <path id="tetes" d="M142 150C142 150 130 166 130 175A12 12 0 0 0 154 175C154 166 142 150 142 150Z" fill="#5BA7EC"/>
+</svg>

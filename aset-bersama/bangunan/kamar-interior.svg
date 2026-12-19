@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 300" role="img">
+  <title>Interior kamar kost dengan kasur, jendela, dan meja</title>
+  <defs>
+    <linearGradient id="ki-dinding" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF1FC"/><stop offset="1" stop-color="#CFDDF5"/></linearGradient><linearGradient id="ki-selimut" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7BA0E6"/><stop offset="1" stop-color="#4470C2"/></linearGradient><linearGradient id="ki-langit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FC1F2"/><stop offset="1" stop-color="#D6EAFB"/></linearGradient>
+    <clipPath id="ki-bingkai"><rect width="530" height="300" rx="26"/></clipPath>
+  </defs>
+  <g clip-path="url(#ki-bingkai)">
+    <rect width="530" height="300" fill="url(#ki-dinding)"/>
+    <rect y="236" width="530" height="64" fill="#E0BF9C"/>
+    <g id="jendela"><rect x="44" y="38" width="128" height="118" rx="10" fill="#FFFFFF"/><rect x="54" y="48" width="108" height="98" rx="4" fill="url(#ki-langit)"/><path d="M108 48V146M54 97H162" stroke="#FFFFFF" stroke-width="7"/></g>
+    <g id="meja"><rect x="40" y="190" width="132" height="14" rx="5" fill="#C99A6E"/><path d="M54 204V262M158 204V262" stroke="#B5855A" stroke-width="10" stroke-linecap="round"/><path d="M76 190V164" stroke="#1B4092" stroke-width="6"/><path d="M58 166L68 140H84L94 166Z" fill="#F2C14E"/><rect x="116" y="160" width="40" height="30" rx="5" fill="#5E84CF"/></g>
+    <rect id="bingkai-foto" x="322" y="46" width="96" height="68" rx="8" fill="#FFFFFF"/><path d="M332 104L356 74L374 94L388 80L408 104Z" fill="#8FAADD"/>
+    <g id="kasur"><rect x="222" y="136" width="22" height="128" rx="10" fill="#C99A6E"/><rect x="232" y="196" width="262" height="60" rx="14" fill="#FFFFFF"/><rect x="246" y="168" width="78" height="42" rx="16" fill="#F7FAFF" stroke="#C3D2EE" stroke-width="3"/><path d="M318 184H478Q496 184 496 204V246H318Z" fill="url(#ki-selimut)"/><path d="M250 256V272M480 256V272" stroke="#B5855A" stroke-width="12" stroke-linecap="round"/></g>
+  </g>
+</svg>
