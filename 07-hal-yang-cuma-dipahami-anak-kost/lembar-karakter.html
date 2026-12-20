@@ -1,0 +1,13 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><title>Lembar karakter</title>
+<style>@font-face{font-family:Montserrat;src:url("aset/font/Montserrat-VariableFont_wght.ttf");font-weight:100 900}@font-face{font-family:Belleza;src:url("aset/font/Belleza-Regular.ttf")}body{margin:0}svg{display:block;font-family:Montserrat}</style>
+<svg id="p" width="1920" height="1500" viewBox="0 0 1920 1500"></svg>
+<script src="src/karakter.js"></script><script>
+globalThis.ANIMASI={keDetik(){}};
+const K=KARAKTER; const a=[['bahagia','Bahagia'],['panik','Panik'],['cemas','Cemas'],['cuek','Cuek'],['takjub','Takjub'],['ngantuk','Ngantuk'],['sumringah','Sumringah'],['damai','Damai']];
+let s='<rect width="1920" height="1500" fill="#DCE9FC"/>';
+s+=K.berdiri({x:320,y:430,skala:1.6,ekspresi:'bahagia',kanan:{tangan:[196,-70],bentuk:'buka'}});
+a.forEach(([e,n],i)=>{const x=780+(i%4)*320,y=400+Math.floor(i/4)*680;s+=`<g transform="translate(${x-150} ${y-290})"><rect width="300" height="620" rx="36" fill="#fff" opacity=".55"/></g>`;
+ const pose=e==='panik'?{kiri:{tangan:[-92,-52],bentuk:'buka',putar:6},kanan:{tangan:[92,-52],bentuk:'buka',putar:-6}}:{};
+ s+=`<g transform="translate(${x} ${y}) scale(1.02)">${K.badan()}${K.kepala({ekspresi:K.EKSPRESI[e],id:'e'+i,miring:0,ekor:0})}${K.lengan(-1,{tangan:[-104,258],...pose.kiri})}${K.lengan(1,{tangan:[104,258],...pose.kanan})}</g><text x="${x}" y="${y+312}" text-anchor="middle" font-size="30" font-weight="800" fill="#00184F">${n}</text>`;});
+document.getElementById('p').innerHTML=s;
+</script></html>

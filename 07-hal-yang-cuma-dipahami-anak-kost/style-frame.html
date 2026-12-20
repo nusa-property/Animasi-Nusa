@@ -1,0 +1,28 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><title>Style frame</title>
+<style>@font-face{font-family:Montserrat;src:url("aset/font/Montserrat-VariableFont_wght.ttf");font-weight:100 900}@font-face{font-family:Belleza;src:url("aset/font/Belleza-Regular.ttf")}body{margin:0}svg{display:block;font-family:Montserrat}</style>
+<svg id="p" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="src/karakter.js"></script><script src="src/ruang.js"></script><script src="src/benda.js"></script><script src="src/teks.js"></script>
+<script>
+const kamera=(cx,cy,z,isi)=>`<g transform="translate(540 960) scale(${z}) translate(${-cx} ${-cy})">${isi}</g>`;
+const F={
+ 1:()=>{const x=655,y=935,s=1.16;
+  return kamera(690,900,1.05,RUANG.gambar({pintu:.9})
+   +`<ellipse cx="${x}" cy="${y+588*s}" rx="150" ry="20" fill="#A9763F" opacity=".3"/>`
+   +`<g transform="translate(345 1560)">${BENDA.gunung(440,500)}</g>`
+   +KARAKTER.berdiri({x,y,skala:s,ekspresi:'panik',ekor:-24,miringKepala:-3,kiri:{tangan:[-92,-52],bentuk:'buka',putar:6},kanan:{tangan:[92,-52],bentuk:'buka',putar:-6}})
+   +`<g transform="translate(985 870) rotate(5) scale(.86)">${BENDA.notifikasi('Tagihan kost','Jatuh tempo besok')}</g>`
+   +`<g transform="translate(1010 1230) rotate(12) scale(1.2)">${BENDA.dompet()}</g>`
+   +`<g transform="translate(1010 1112)" fill="none" stroke="#7C97C9" stroke-width="7" stroke-linecap="round"><path d="M-30 18Q-44 -2 -30 -20T-30 -56M10 10Q-4 -10 10 -28T10 -64M48 22Q34 2 48 -16T48 -52"/></g>`)
+   +TEKS.besar([{teks:'HAL YANG CUMA',ukuran:92},{teks:'DIPAHAMI',ukuran:92},{teks:'ANAK KOST',ukuran:124,sorot:true}],236);},
+ 2:()=>{const x=1700,y=900,s=1.3;
+  return kamera(1700,945,1.35,RUANG.gambar({jam:[10,8]})
+   +KARAKTER.berdiri({x,y,skala:s,ekspresi:KARAKTER.ekspresi('cemas',{besar:1.22,pupil:.66,lihat:[.1,1]}),miringKepala:4,ekor:10,tanpaKaki:false,
+     kiri:{tangan:[-74,150],bentuk:'genggam',putar:20},kanan:{tangan:[74,150],bentuk:'genggam',putar:-20}})
+   +`<g transform="translate(${x} ${y+176}) scale(1.16)">${BENDA.dompet(`<g transform="translate(0 -44) rotate(-5)">${BENDA.uang()}</g>`)}</g>`
+   +`<g transform="translate(${x} ${y+190})"><ellipse cx="-104" cy="22" rx="15" ry="28" fill="${KARAKTER.W.kulit}"/><ellipse cx="104" cy="22" rx="15" ry="28" fill="${KARAKTER.W.kulit}"/></g>`)
+   +TEKS.label('Musuh terbesar: Tanggal tua')
+   +TEKS.besar([{teks:'Saldo: tinggal',ukuran:96},{teks:'kenangan.',ukuran:132,sorot:true}],1276);},
+};
+globalThis.ANIMASI={keDetik(n){document.getElementById('p').innerHTML=(F[n]||F[1])();}};
+document.fonts.load('900 80px Montserrat').then(()=>ANIMASI.keDetik(1));
+</script></html>

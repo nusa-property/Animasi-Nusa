@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Cover: Hal yang Cuma Dipahami Anak Kost</title>
+<style>
+@font-face { font-family: Montserrat; src: url("aset/font/Montserrat-VariableFont_wght.ttf"); font-weight: 100 900; }
+@font-face { font-family: Belleza; src: url("aset/font/Belleza-Regular.ttf"); }
+html, body { margin: 0; background: #00184F; }
+svg { display: block; width: 1080px; height: 1920px; font-family: Montserrat, sans-serif; }
+</style>
+</head>
+<body>
+<!-- Cover 9:16 untuk Instagram, TikTok, dan YouTube Shorts.
+     Isi penting berada di tengah (y 300 sampai 1620) supaya tetap utuh saat dipotong 3:4 atau 4:5 di grid profil.
+     Teks cover ada di COVER di bawah. Gambar dibuat dengan: node src/cover.mjs -->
+<svg id="cover" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="src/karakter.js"></script>
+<script src="src/benda.js"></script>
+<script src="src/teks.js"></script>
+<script>
+const COVER = {
+  judul: [{ teks: 'Hal yang cuma', ukuran: 106 }, { teks: 'dipahami', ukuran: 106 }, { teks: 'ANAK KOST', ukuran: 156, sorot: true }],
+  tanya: 'Kamu paling relate yang mana?',
+};
+const D = BENDA; const X = KARAKTER;
+const taruh = (x, y, isi, s = 1, a = 0) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})">${isi}</g>`;
+const sinar = Array.from({ length: 18 }, (_, i) => `<path d="M0 0L-150 -1700H150Z" transform="translate(540 1050) rotate(${i * 20})" fill="#FFFFFF" opacity="0.045"/>`).join('');
+globalThis.ANIMASI = { keDetik() {
+  const l = TEKS.lebar(COVER.tanya, 48, 800);
+  document.getElementById('cover').innerHTML = `<rect width="1080" height="1920" fill="#00184F"/>${sinar}<circle cx="540" cy="1050" r="420" fill="#2E66DC"/><circle cx="540" cy="1050" r="345" fill="#8DB8FF"/>
+  ${X.berdiri({ x: 540, y: 1112, skala: 1.42, ekspresi: 'panik', ekor: -12, miringKepala: -4, kiri: { tangan: [-92, -34], bentuk: 'buka', putar: 6 }, kanan: { tangan: [92, -34], bentuk: 'buka', putar: -6 } })}
+  ${taruh(540, 1990, D.gunung(1320, 640))}
+  ${taruh(168, 1150, D.dompet(), 1.12, -12)}${taruh(205, 1010, D.ngengat(0.8), 0.95, 14)}
+  ${taruh(905, 1180, D.bungkusMi(), 1.25, 12)}
+  ${taruh(540, 1574, `<rect x="${-l / 2 - 46}" y="-48" width="${l + 92}" height="96" rx="48" fill="#FFFFFF"/><text y="17" text-anchor="middle" font-size="48" font-weight="800" fill="#00184F">${COVER.tanya}</text>`)}
+  ${TEKS.besar(COVER.judul, 304, { maks: 880 }).replaceAll('rx="18" fill="#00184F"/>', 'rx="18" fill="#FFFFFF"/>').replaceAll('fill="#fff">', 'fill="#00184F">')}`;
+} };
+document.fonts.load('900 80px Montserrat').then(() => ANIMASI.keDetik());
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview: Hal yang Cuma Dipahami Anak Kost</title>
+<style>
+@font-face { font-family: Montserrat; src: url("aset/font/Montserrat-VariableFont_wght.ttf"); font-weight: 100 900; }
+@font-face { font-family: Belleza; src: url("aset/font/Belleza-Regular.ttf"); }
+* { box-sizing: border-box; }
+body { margin: 0; height: 100vh; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 12px; background: #1B2233; color: #fff; font: 500 14px Montserrat, sans-serif; }
+#panggung { display: block; flex: 1; min-height: 0; max-width: 100%; aspect-ratio: 9 / 16; font-family: Montserrat, sans-serif; background: #0A1433; }
+#kontrol { display: flex; align-items: center; gap: 12px; width: min(520px, 100%); }
+#geser { flex: 1; min-width: 0; }
+#waktu { font-variant-numeric: tabular-nums; }
+button { font: inherit; padding: 8px 14px; border: 0; border-radius: 8px; background: #fff; color: #00184F; cursor: pointer; }
+body.render { display: block; padding: 0; height: auto; background: none; }
+body.render #panggung { width: 1080px; height: 1920px; max-width: none; }
+body.render #kontrol { display: none; }
+</style>
+</head>
+<body>
+<svg id="panggung" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Preview animasi"></svg>
+<div id="kontrol">
+  <button id="putar" type="button">Putar</button>
+  <input id="geser" type="range" min="0" step="0.01" value="0" aria-label="Posisi waktu">
+  <span id="waktu">0,00 dtk</span>
+</div>
+<script src="konten.js"></script>
+<script src="src/aset-svg.js"></script>
+<script src="src/vo-mulut.js"></script>
+<script src="src/karakter.js"></script>
+<script src="src/ruang.js"></script>
+<script src="src/benda.js"></script>
+<script src="src/teks.js"></script>
+<script src="src/adegan.js"></script>
+<script src="src/animasi.js"></script>
+<script src="src/pratinjau.js"></script>
+</body>
+</html>
