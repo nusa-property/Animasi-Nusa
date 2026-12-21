@@ -1,0 +1,40 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><title>Style frame</title>
+<style>@font-face{font-family:Montserrat;src:url("aset/font/Montserrat-VariableFont_wght.ttf");font-weight:100 900}@font-face{font-family:Belleza;src:url("aset/font/Belleza-Regular.ttf")}body{margin:0}svg{display:block;font-family:Montserrat}</style>
+<div style="font-family:Belleza;position:absolute;opacity:0">.</div>
+<svg id="p" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="src/karakter.js"></script><script src="src/rumah.js"></script><script src="src/benda.js"></script><script src="src/kampung.js"></script><script src="src/teks.js"></script>
+<script>
+const X=KARAKTER, Q=KAMPUNG, B='#00184F';
+const kamera=(cx,cy,z,isi)=>`<g transform="translate(540 960) scale(${z}) translate(${-cx} ${-cy})">${isi}</g>`;
+const taruh=(x,y,isi,{s=1,a=0}={})=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})">${isi}</g>`;
+function balon(x,y,baris,{ekor='bawah',ex=0,u=54,warna='#fff',isi=B}={}){const l=Math.max(...baris.map(b=>TEKS.lebar(b,u,800)))+100;const t=baris.length*u*1.22+50;
+ return `<g transform="translate(${x} ${y})"><rect x="${-l/2+6}" y="${-t/2+8}" width="${l}" height="${t}" rx="44" fill="${B}" opacity=".18"/><path d="${ekor==='kanan'?`M${l/2-70} ${t/2-4}L${l/2+50} ${t/2+46}L${l/2-14} ${t/2-40}Z`:ekor==='bawah'?`M${ex-30} ${t/2-6}L${ex+4} ${t/2+52}L${ex+36} ${t/2-6}Z`:`M${ex-30} ${-t/2+6}L${ex+4} ${-t/2-52}L${ex+36} ${-t/2+6}Z`}" fill="${warna}"/><rect x="${-l/2}" y="${-t/2}" width="${l}" height="${t}" rx="44" fill="${warna}"/>${baris.map((b,i)=>`<text y="${-t/2+22+u*0.95+i*u*1.22}" text-anchor="middle" font-size="${u}" font-weight="800" fill="${isi}">${b}</text>`).join('')}</g>`;}
+const sendok=`<g><path d="M0 0V-110" stroke="#B9C8D9" stroke-width="12" stroke-linecap="round"/><ellipse cx="0" cy="-130" rx="22" ry="30" fill="#CFDCEA"/></g>`;
+const garpu=`<g><path d="M0 0V-100" stroke="#B9C8D9" stroke-width="12" stroke-linecap="round"/><path d="M-18 -150V-112Q-18 -96 0 -96Q18 -96 18 -112V-150M0 -150V-100" stroke="#B9C8D9" stroke-width="9" fill="none" stroke-linecap="round"/></g>`;
+const centong=`<g><path d="M0 0V-120" stroke="#D69A5E" stroke-width="16" stroke-linecap="round"/><ellipse cx="0" cy="-150" rx="34" ry="44" fill="#E4B27C"/><ellipse cx="-6" cy="-160" rx="16" ry="18" fill="#fff"/></g>`;
+const keringat=(x,y,s=1)=>`<path d="M0 -24Q20 6 0 16Q-20 6 0 -24Z" fill="#7CC4F5" transform="translate(${x} ${y}) scale(${s})"/>`;
+const F={
+ 1:()=>{
+  const anak=X.berdiri({x:1960,y:850,skala:1.2,tanpaKaki:true,ekspresi:X.ekspresi('takjub',{lihat:[0.2,0.8]}),miringKepala:-4,ekor:-10,
+    kiri:{tangan:[-150,20],bentuk:'genggam',putar:-8,pegang:`<g transform="translate(-150 20) rotate(-8)">${garpu}</g>`},
+    kanan:{tangan:[150,20],bentuk:'genggam',putar:8,pegang:`<g transform="translate(150 20) rotate(8)">${sendok}</g>`}});
+  const ibu=X.berdiri({tokoh:'ibu',x:2330,y:610,skala:1.18,ekspresi:'sumringah',miringKepala:5,
+    kiri:{tangan:[-80,110],bentuk:'genggam',putar:-6,pegang:`<g transform="translate(-80 110) rotate(-6)">${centong}</g>`},kanan:{tangan:[100,200],bentuk:'santai',putar:-150}});
+  return kamera(2135,930,1.13,RUMAH.gambar({lauk:Q.laukMeja(0.4),mejaTanpaKursi:true,belakangMeja:`${RUMAH.kotak(1890,830,140,220,'#8B5428',14)}${anak}${ibu}`}))
+   +TEKS.hud('HARI 1',0)+TEKS.besar([{teks:'Makan',ukuran:96},{teks:'tinggal duduk.',ukuran:116,sorot:true}],1440);},
+ 2:()=>{
+  const e=X.ekspresi('cemas',{mulut:{w:48,h:24,c:12,gigi:1},lihat:[-0.6,0.2],alis:[10,16],pucat:0.15});
+  return kamera(1330,960,1.12,RUMAH.gambar({})
+    +X.berdiri({x:1330,y:1163,skala:1.0,ekspresi:e,miringKepala:3,ekor:6,kiri:{tangan:[-110,250]},kanan:{tangan:[96,-40],bentuk:'buka',putar:-10}})
+    +keringat(1235,1010,1.2)+keringat(1425,1030,0.9))
+   +taruh(1010,1430,Q.kerabat('budhe',{tanya:0.6,lihat:-1}),{s:1.2,a:-12})
+   +taruh(130,1790,Q.kerabat('om',{tanya:1,lihat:1}),{s:1.5,a:8})
+   +taruh(860,1870,Q.kerabat('tante',{tanya:0.8,lihat:-1}),{s:1.5,a:-5})
+   +balon(330,440,['Kapan lulus?'],{ex:-120})
+   +balon(740,620,['Pacarnya mana?'],{ex:150})
+   +balon(420,820,['Kok kurusan?','Di kost makan apa?'],{ekor:'kanan'})
+   +TEKS.hud('HARI 7',1,{kedip:1,t:0});},
+};
+globalThis.ANIMASI={keDetik(n){document.getElementById('p').innerHTML=(F[n]||F[1])();}};
+ANIMASI.keDetik(1);
+</script></html>

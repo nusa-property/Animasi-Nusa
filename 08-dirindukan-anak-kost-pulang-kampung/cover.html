@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Cover: Hal yang Dirindukan Anak Kost Saat Pulang Kampung</title>
+<style>
+@font-face { font-family: Montserrat; src: url("aset/font/Montserrat-VariableFont_wght.ttf"); font-weight: 100 900; }
+@font-face { font-family: Belleza; src: url("aset/font/Belleza-Regular.ttf"); }
+html, body { margin: 0; background: #FFFFFF; }
+svg { display: block; width: 1080px; height: 1920px; font-family: Montserrat, sans-serif; }
+</style>
+</head>
+<body>
+<!-- Cover 9:16 untuk Instagram, TikTok, dan YouTube Shorts.
+     Isi penting berada di tengah (y 300 sampai 1620) supaya tetap utuh saat dipotong 3:4 atau 4:5 di grid profil.
+     Teks cover ada di COVER di bawah. Gambar dibuat dengan: node src/cover.mjs -->
+<div style="font-family: Belleza; position: absolute; opacity: 0">.</div>
+<svg id="cover" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="konten.js"></script>
+<script src="src/karakter.js"></script>
+<script src="src/benda.js"></script>
+<script src="src/kampung.js"></script>
+<script src="src/teks.js"></script>
+<script>
+const COVER = {
+  judul: [{ teks: 'Hal yang dirindukan', ukuran: 66 }, { teks: 'ANAK KOST', ukuran: 120, sorot: true }, { teks: 'saat pulang kampung', ukuran: 66 }],
+  hari: 'HARI 7', meteran: 'Kangen kost',
+  tanya: 'Kamu tim yang mana?',
+};
+const X = KARAKTER; const Q = KAMPUNG;
+const taruh = (x, y, isi, s = 1, a = 0) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})">${isi}</g>`;
+const sinar = Array.from({ length: 18 }, (_, i) => `<path d="M0 0L-150 -1700H150Z" transform="translate(540 1070) rotate(${i * 20})" fill="#1F55C4" opacity="0.045"/>`).join('');
+globalThis.ANIMASI = { keDetik() {
+  const l = TEKS.lebar(COVER.tanya, 50, 800);
+  const ibu = X.berdiri({ tokoh: 'ibu', x: 385, y: 950, skala: 0.98, tanpaKaki: true, ekspresi: X.EKSPRESI.sumringah, miringKepala: 6, kiri: { tangan: [-150, 60], bentuk: 'buka', putar: 10 }, kanan: { tangan: [104, 250] } });
+  const anak = X.berdiri({ x: 705, y: 980, skala: 0.98, tanpaKaki: true, ekspresi: X.ekspresi('cemas', { lihat: [-0.8, 0.1], mulut: { w: 44, h: 22, c: 10, gigi: 1 }, alis: [8, 16] }), miringKepala: -6, ekor: -14,
+    kiri: { tangan: [-96, -40], bentuk: 'buka', putar: 10 }, kanan: { tangan: [150, 120], bentuk: 'genggam', pegang: taruh(150, 150, Q.toples(), 0.95, 8) } });
+  document.getElementById('cover').innerHTML = `<rect width="1080" height="1920" fill="#FFFFFF"/>${sinar}<circle cx="540" cy="1070" r="430" fill="#D9E6FF"/><circle cx="540" cy="1070" r="355" fill="#B4CEFF"/>
+  ${ibu}${anak}
+  <path d="M0 -24Q20 6 0 16Q-20 6 0 -24Z" fill="#7CC4F5" transform="translate(790 780) scale(1.2)"/>
+  ${taruh(540, 1495, Q.koper({ gembung: 0.6 }), 1.55)}
+  ${TEKS.hud(COVER.hari, 1, { judul: COVER.meteran, y: 1372, s: 0.95 })}
+  ${taruh(540, 1572, `<rect x="${-l / 2 - 48}" y="-50" width="${l + 96}" height="100" rx="50" fill="#FFC93C"/><text y="18" text-anchor="middle" font-size="50" font-weight="900" fill="#00184F">${COVER.tanya}</text>`)}
+  ${TEKS.besar(COVER.judul, 310, { maks: 900 })}`;
+} };
+document.fonts.load('900 80px Montserrat').then(() => ANIMASI.keDetik());
+</script>
+</body>
+</html>

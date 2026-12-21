@@ -1,0 +1,12 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><title>Lembar latar</title>
+<style>@font-face{font-family:Montserrat;src:url("aset/font/Montserrat-VariableFont_wght.ttf");font-weight:100 900}@font-face{font-family:Belleza;src:url("aset/font/Belleza-Regular.ttf")}body{margin:0}svg{display:block;font-family:Montserrat}</style>
+<div style="font-family:Belleza;position:absolute;opacity:0">.</div>
+<svg id="p" width="2000" height="1500" viewBox="0 0 2000 1500"></svg>
+<script src="src/karakter.js"></script><script src="src/rumah.js"></script><script>
+globalThis.ANIMASI={keDetik(){}};
+const clip=(id,x,y,w,h,isi)=>`<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath><g clip-path="url(#${id})">${isi}</g>`;
+let s='<rect width="2000" height="1500" fill="#333"/>';
+s+=clip('a',0,0,2000,740,`<g transform="translate(20 -120) scale(0.58)">${RUMAH.gambar({pintu:0.7,kulkas:1})}</g>`);
+s+=clip('b',0,760,1100,740,`<g transform="translate(40 600) scale(0.46)">${RUMAH.kamar()}</g>`);
+document.getElementById('p').innerHTML=s;
+</script></html>
